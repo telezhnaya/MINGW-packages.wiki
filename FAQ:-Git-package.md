@@ -2,6 +2,19 @@
 Please build it with `C:\git-sdk-64\git-bash.exe`. It is required because you need to have smth like "developer mode" to be switched on. In this terminal, you need to write `makepkg-mingw -s` from any directory, and then wait for a while.
 
 ## How to build it faster 
-If you want to improve the code and you need to rebuild it frequently, you may want to have more efficient way. 
+If you want to improve the code and you need to rebuild it frequently, you may want to have more efficient way. Please note that you need to repeat main way of build on the final stage.
 
-`make -f mingw-w64-git.mak git-wrapper.exe` is used to build git-wrapper. Create other needed commands in the same way.
+By default, source code is stored in `/usr/src/MINGW-packages/mingw-w64-git`. After changing them, you need to write `updpkgsums` in the terminal to update sha1-s.
+
+Then, change the directory by saying `cd src/git`. From that directory, `make -f mingw-w64-git.mak git-wrapper.exe` is used to build git-wrapper. Create other needed commands in the same way.
+
+Finally, you may want to test your own version. It's convenient to make a copy of your new exe file with your preferred name.
+
+`make -f mingw-w64-git.mak git-cmd.exe`
+
+`cp git-cmd.exe /g.exe` (copy it to the root. Actually, it's not real root, for me it's `C:\git-sdk-64`. Check this moment for your configuration)
+
+Finally, we can press `Win + R` and put there `C:\git-sdk-64\g.exe`.
+
+That's the way how you could test and try new solutions.
+
